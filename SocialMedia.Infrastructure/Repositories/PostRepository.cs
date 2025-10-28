@@ -58,6 +58,72 @@ namespace SocialMedia.Infrastructure.Repositories
             }
         }
 
+        public async Task<IEnumerable<UsuarioSinComentarioResponse>> GetUsuariosSinComentariosAsync()
+        {
+            try
+            {
+                var sql = PostQueries.UsuariosSinComentarios;
+                return await _dapper.QueryAsync<UsuarioSinComentarioResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+        public async Task<IEnumerable<Comentario3MesesResponse>> GetComentariosUltimos3MesesAsync()
+        {
+            try
+            {
+                var sql = PostQueries.ComentariosRecientesMayores25;
+                return await _dapper.QueryAsync<Comentario3MesesResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+        public async Task<IEnumerable<UsuarioComentadorResponse>> GetUsuariosComentanPostsDiferentesAsync()
+        {
+            try
+            {
+                var sql = PostQueries.UsuariosComentaronDiferentes;
+                return await _dapper.QueryAsync<UsuarioComentadorResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+        public async Task<IEnumerable<PostMenoresResponse>> GetPostsConComentariosMenoresAsync()
+        {
+            try
+            {
+                var sql = PostQueries.PostsConComentariosMenores;
+                return await _dapper.QueryAsync<PostMenoresResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+       
+        public async Task<IEnumerable<DensidadComentariosResponse>> GetDensidadComentariosPorDiaAsync()
+        {
+            try
+            {
+                var sql = PostQueries.DensidadComentariosPorDia;
+                return await _dapper.QueryAsync<DensidadComentariosResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+
         //public async Task<Post> GetPostAsync(int id)
         //{
         //    var post = await _context.Posts.FirstOrDefaultAsync(

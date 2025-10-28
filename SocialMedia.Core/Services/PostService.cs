@@ -3,11 +3,6 @@ using SocialMedia.Core.Entities;
 using SocialMedia.Core.Exceptions;
 using SocialMedia.Core.Interfaces;
 using SocialMedia.Core.QueryFilters;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SocialMedia.Core.Services
 {
@@ -68,6 +63,37 @@ namespace SocialMedia.Core.Services
 
             return posts;
         }
+
+        public async Task<IEnumerable<UsuarioSinComentarioResponse>> GetUsuariosSinComentariosAsync()
+        {
+            var result = await _unitOfWork.PostRepository.GetUsuariosSinComentariosAsync();
+            return result;
+        }
+
+        public async Task<IEnumerable<Comentario3MesesResponse>> GetComentariosUltimos3MesesAsync()
+        {
+            var result = await _unitOfWork.PostRepository.GetComentariosUltimos3MesesAsync();
+            return result;
+        }
+
+        public async Task<IEnumerable<UsuarioComentadorResponse>> GetUsuariosComentanPostsDiferentesAsync()
+        {
+            var result = await _unitOfWork.PostRepository.GetUsuariosComentanPostsDiferentesAsync();
+            return result;
+        }
+
+        public async Task<IEnumerable<PostMenoresResponse>> GetPostsConComentariosMenoresAsync()
+        {
+            var result = await _unitOfWork.PostRepository.GetPostsConComentariosMenoresAsync();
+            return result;
+        }
+
+        public async Task<IEnumerable<DensidadComentariosResponse>> GetDensidadComentariosPorDiaAsync()
+        {
+            var result = await _unitOfWork.PostRepository.GetDensidadComentariosPorDiaAsync();
+            return result;
+        }
+
 
         public async Task<Post> GetPostAsync(int id)
         {

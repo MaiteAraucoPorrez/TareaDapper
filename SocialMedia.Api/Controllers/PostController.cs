@@ -167,6 +167,46 @@ namespace SocialMedia.Api.Controllers
             return Ok(response);
         }
 
+        [HttpGet("dapper/usuarios-activos-sin-comentarios")]
+        public async Task<IActionResult> GetUsuariosActivosSinComentariosAsync()
+        {
+            var result = await _postService.GetUsuariosSinComentariosAsync();
+            var response = new ApiResponse<IEnumerable<UsuarioSinComentarioResponse>>(result);
+            return Ok(response);
+        }
+
+        [HttpGet("dapper/comentarios-ultimos-3-meses-mayores-25")]
+        public async Task<IActionResult> GetComentariosUltimos3MesesMayores25Async()
+        {
+            var result = await _postService.GetComentariosUltimos3MesesAsync();
+            var response = new ApiResponse<IEnumerable<Comentario3MesesResponse>>(result);
+            return Ok(response);
+        }
+
+        [HttpGet("dapper/usuarios-comentaron-3-usuarios")]
+        public async Task<IActionResult> GetUsuariosComentaron3UsuariosAsync()
+        {
+            var result = await _postService.GetUsuariosComentanPostsDiferentesAsync();
+            var response = new ApiResponse<IEnumerable<UsuarioComentadorResponse>>(result);
+            return Ok(response);
+        }
+
+        [HttpGet("dapper/posts-con-comentarios-menores-18")]
+        public async Task<IActionResult> GetPostsConComentariosMenores18Async()
+        {
+            var result = await _postService.GetPostsConComentariosMenoresAsync();
+            var response = new ApiResponse<IEnumerable<PostMenoresResponse>>(result);
+            return Ok(response);
+        }
+
+        [HttpGet("dapper/densidad-comentarios-por-dia")]
+        public async Task<IActionResult> GetDensidadComentariosPorDiaAsync()
+        {
+            var result = await _postService.GetDensidadComentariosPorDiaAsync();
+            var response = new ApiResponse<IEnumerable<DensidadComentariosResponse>>(result);
+            return Ok(response);
+        }
+
         [HttpGet("dto/mapper/{id}")]
         public async Task<IActionResult> GetPostsDtoMapperId(int id)
         {

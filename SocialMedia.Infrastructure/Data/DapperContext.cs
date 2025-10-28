@@ -1,13 +1,8 @@
 ﻿using Dapper;
 using SocialMedia.Core.Enum;
 using SocialMedia.Core.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SocialMedia.Infrastructure.Data
 {

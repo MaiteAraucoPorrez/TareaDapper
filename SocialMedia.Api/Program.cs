@@ -1,11 +1,9 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
-using MySqlConnector;
-using SocialMedia.Core.Entities;
+using Microsoft.Extensions.DependencyInjection;
 using SocialMedia.Core.Interfaces;
 using SocialMedia.Core.Services;
 using SocialMedia.Infrastructure.Data;
-using SocialMedia.Infrastructure.DTOs;
 using SocialMedia.Infrastructure.Filters;
 using SocialMedia.Infrastructure.Mappings;
 using SocialMedia.Infrastructure.Repositories;
@@ -20,14 +18,15 @@ namespace SocialMedia.Api
             var builder = WebApplication.CreateBuilder(args);
 
             #region Configurar la BD SqlServer
-            //var connectionString = builder.Configuration.GetConnectionString("ConnectionSqlServer");
-            //builder.Services.AddDbContext<SocialMediaContext>(options => options.UseSqlServer(connectionString));
+            var connectionString = builder.Configuration.GetConnectionString("ConnectionSqlServer");
+            builder.Services.AddDbContext<SocialMediaContext>(options => 
+             options.UseSqlServer(connectionString));
             #endregion
 
             #region Configurar la BD MySql
-            var connectionString = builder.Configuration.GetConnectionString("ConnectionMySql");
-            builder.Services.AddDbContext<SocialMediaContext>(options =>
-                options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+            //var connectionString = builder.Configuration.GetConnectionString("ConnectionMySql");
+            //builder.Services.AddDbContext<SocialMediaContext>(options =>
+                //options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
             #endregion
 
             builder.Services.AddAutoMapper(typeof(MappingProfile));
